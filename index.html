@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Requirement Translation Worksheet</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .section {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        label {
+            display: block;
+            margin: 15px 0 5px 0;
+            font-weight: 600;
+            color: #333;
+        }
+        input[type="text"], textarea, select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        input[type="text"]:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .output {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border: 2px dashed #667eea;
+            font-family: monospace;
+            white-space: pre-wrap;
+            display: none;
+        }
+        .tip {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .example {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1> Regulatory Requirement Translation Worksheet</h1>
+        <p>Use the CRAFT method to translate legal requirements into actionable development tasks.</p>
+
+        <div class="example">
+            <strong>💡 Example:</strong> For "Systems shall ensure human oversight", translate to: "Product Manager implements override interface allowing admissions officers to reverse AI recommendations within system UI, tested through manual override simulation."
+        </div>
+
+        <div class="section">
+            <h2>Source Regulation</h2>
+            <label>Regulatory Framework:</label>
+            <select id="framework">
+                <option value="">-- Select Framework --</option>
+                <option value="EU AI Act">EU AI Act</option>
+                <option value="GDPR Article 22">GDPR Article 22</option>
+                <option value="UK AI Regulation">UK AI Regulation</option>
+                <option value="US State Laws">US State Laws (specify which)</option>
+                <option value="Other">Other</option>
+            </select>
+            
+            <label>Article/Section Reference:</label>
+            <input type="text" id="article" placeholder="e.g., Article 10(3)">
+            
+            <label>Original Legal Text:</label>
+            <textarea id="legalText" placeholder="Paste the exact regulatory text here..."></textarea>
+        </div>
+
+        <div class="section">
+            <h2>C - Concrete Requirement</h2>
+            <div class="tip">
+                Extract the specific, measurable obligation. What exactly must be done? Avoid abstract language.
+            </div>
+            <label>What specific action or outcome does this require?</label>
+            <textarea id="concrete" placeholder="e.g., 'Verify training data contains minimum 1,000 samples per protected demographic group with balanced representation'"></textarea>
+        </div>
+
+        <div class="section">
+            <h2>R - Responsible Role</h2>
+            <div class="tip">
+                Identify who implements (does the work) vs. who validates (checks compliance). Use RACI if helpful.
+            </div>
+            <label>Implementation Owner:</label>
+            <input type="text" id="owner" placeholder="e.g., Data Scientists, ML Engineers">
+            
+            <label>Validation Owner:</label>
+            <input type="text" id="validator" placeholder="e.g., Compliance Officer, Legal Counsel">
+            
+            <label>Consulted Parties:</label>
+            <input type="text" id="consulted" placeholder="e.g., Domain experts, affected stakeholders">
+        </div>
+
+        <div class="section">
+            <h2>A - Acceptance Criteria</h2>
+            <div class="tip">
+                Define measurable criteria that demonstrate compliance. Make these specific enough that testing is unambiguous.
+            </div>
+            <label>Success Criteria (list 3-5 specific, testable criteria):</label>
+            <textarea id="criteria" placeholder="Example:
+• Minimum 1,000 samples per demographic group
+• Demographic distribution within 15% of target population  
+• Missing data rates <5% for critical features
+• Documented rationale for representation gaps"></textarea>
+        </div>
+
+        <div class="section">
+            <h2>F - Framework Reference</h2>
+            <label>Relevant Recitals or Guidance (if any):</label>
+            <input type="text" id="recitals" placeholder="e.g., Recital 44, Section 3.2 of implementing guidance">
+            
+            <label>Related Requirements:</label>
+            <input type="text" id="related" placeholder="e.g., Also see Article 15(human oversight), GDPR Article 35(DPIA)">
+        </div>
+
+        <div class="section">
+            <h2>T - Testing Approach</h2>
+            <div class="tip">
+                Specify how compliance will be verified. Include both automated checks and manual reviews.
+            </div>
+            <label>Automated Testing:</label>
+            <textarea id="autoTest" placeholder="e.g., • Data pipeline script validates demographic distribution
+• CI/CD blocks merge if representation thresholds not met
+• Automated report generation for compliance dashboard"></textarea>
+            
+            <label>Manual Validation:</label>
+            <textarea id="manualTest" placeholder="e.g., • Quarterly review by Compliance Officer
+• Annual external audit of data representativeness
+• Sign-off from Data Protection Officer before deployment"></textarea>
+        </div>
+
+        <button onclick="generateTranslation()">Generate Translation</button>
+
+        <div class="output" id="output"></div>
+    </div>
+
+    <script>
+        function generateTranslation() {
+            const framework = document.getElementById('framework').value || '[Framework]';
+            const article = document.getElementById('article').value || '[Article/Section]';
+            const legalText = document.getElementById('legalText').value || '[Legal text]';
+            const concrete = document.getElementById('concrete').value || '[Specific requirement]';
+            const owner = document.getElementById('owner').value || '[Implementation owner]';
+            const validator = document.getElementById('validator').value || '[Validation owner]';
+            const consulted = document.getElementById('consulted').value || '[Consulted parties]';
+            const criteria = document.getElementById('criteria').value || '[Acceptance criteria]';
+            const recitals = document.getElementById('recitals').value || 'N/A';
+            const related = document.getElementById('related').value || 'N/A';
+            const autoTest = document.getElementById('autoTest').value || '[Automated testing approach]';
+            const manualTest = document.getElementById('manualTest').value || '[Manual validation approach]';
+
+            let output = `# Regulatory Requirement Translation\n\n`;
+            output += `## Source\n`;
+            output += `**Framework:** ${framework}\n`;
+            output += `**Reference:** ${article}\n`;
+            output += `**Legal Text:** "${legalText}"\n\n`;
+            
+            output += `## CRAFT Translation\n\n`;
+            
+            output += `### C - Concrete Requirement\n`;
+            output += `${concrete}\n\n`;
+            
+            output += `### R - Responsible Roles\n`;
+            output += `- **Implementation:** ${owner}\n`;
+            output += `- **Validation:** ${validator}\n`;
+            output += `- **Consulted:** ${consulted}\n\n`;
+            
+            output += `### A - Acceptance Criteria\n`;
+            output += `${criteria}\n\n`;
+            
+            output += `### F - Framework References\n`;
+            output += `- **Related Guidance:** ${recitals}\n`;
+            output += `- **Related Requirements:** ${related}\n\n`;
+            
+            output += `### T - Testing Approach\n\n`;
+            output += `**Automated Testing:**\n${autoTest}\n\n`;
+            output += `**Manual Validation:**\n${manualTest}\n\n`;
+            
+            output += `---\n\n`;
+            output += `## Implementation Checklist\n`;
+            output += `- [ ] Assign implementation owner\n`;
+            output += `- [ ] Configure automated tests\n`;
+            output += `- [ ] Schedule manual validation reviews\n`;
+            output += `- [ ] Document in compliance repository\n`;
+            output += `- [ ] Add to sprint backlog as user story\n`;
+
+            document.getElementById('output').textContent = output;
+            document.getElementById('output').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
